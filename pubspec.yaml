@@ -1,0 +1,43 @@
+name: icon_change
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+
+flutter_launcher_icons:
+  android: "ic_launcher_alt"
+  ios: false
+  image_path: "assets/icon2.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  web:
+    generate: false
+    image_path: "assets/icon2.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
+  windows:
+    generate: true
+    image_path: "path/to/image.png"
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: "path/to/image.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon1.png
+    - assets/icon2.png

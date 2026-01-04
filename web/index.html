@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A new Flutter PWA project">
+
+    <!-- iOS PWA meta -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="icon_change">
+
+    <!-- Icons (versioned v6) -->
+    <link rel="apple-touch-icon" href="icons/Icon-192-v8.png">
+    <link rel="icon" type="image/png" href="icons/Icon-512-v8.png">
+
+    <!-- Versioned manifest -->
+    <link rel="manifest" href="manifest.json?v=8">
+
+    <title>icon_change</title>
+</head>
+<body>
+<script src="flutter_bootstrap.js" async></script>
+
+<!-- ADD THIS SCRIPT BLOCK FOR AUTOMATIC REFRESH -->
+<script>
+    // Make sure we are in a browser and service workers are supported.
+    if ('serviceWorker' in navigator) {
+        // This is a one-time listener that waits for the first service worker to be ready.
+        navigator.serviceWorker.ready.then((registration) => {
+            // This event fires when a new service worker has been installed and is waiting.
+            registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                    // We are only interested in the state where the new worker is installed and waiting.
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                        // At this point, we know a new version of our app is available.
+                        // We can now force the new worker to become active and then reload the page.
+                        console.log('New PWA version found. Activating and reloading...');
+
+                        // This tells the new service worker to skip the 'waiting' phase.
+                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                });
+            });
+        });
+
+        let refreshing = false;
+        // This event fires when a new service worker has taken control of the page.
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshing) {
+                // Reload the page to ensure all the new assets are loaded.
+                window.location.reload();
+                refreshing = true;
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
